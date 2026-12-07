@@ -1,4 +1,4 @@
-"""Automated test suite covering 12+ test inputs, edge cases, slab crossings, and AI JSON guardrails."""
+"""Unit tests for CSV validation, slab billing, what-if simulations, and JSON output parsing."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def test_04_negative_or_impossible_values_rejected() -> None:
 
 
 def test_05_edge_case_zero_usage_day() -> None:
-    """TC-05 (Mandatory Edge Case): Day with zero usage (0.0 kWh) validates, warns, and bills 0 energy units."""
+    """TC-05: Day with zero usage (0.0 kWh) validates, warns, and bills 0 energy units."""
     df_raw = pd.DataFrame(
         {
             "date": ["2026-05-01", "2026-05-02", "2026-05-03"],
@@ -97,7 +97,7 @@ def test_05_edge_case_zero_usage_day() -> None:
 
 
 def test_06_edge_case_month_crossing_tariff_slabs() -> None:
-    """TC-06 (Mandatory Edge Case): Month crossing multiple tariff slabs (e.g., 450 kWh across all 4 slabs)."""
+    """TC-06: Month crossing multiple tariff slabs (450 kWh across all 4 tiers)."""
     # 0-100: 100 * 3.50 = 350.00
     # 101-200: 100 * 5.00 = 500.00
     # 201-400: 200 * 6.50 = 1300.00

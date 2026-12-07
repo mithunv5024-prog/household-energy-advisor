@@ -1,18 +1,4 @@
-"""Generate synthetic daily household electricity usage dataset (120 rows, 4 months).
-
-Columns required by AI-28 specification:
-- date: Date (YYYY-MM-DD)
-- house_id: Household ID (e.g., H-101)
-- kwh_used: Units consumed (kWh)
-- ac_hours: Hours of AC use
-- occupants: People at home
-- avg_temp_c: Average outdoor temperature (°C)
-
-Includes edge cases required for testing:
-- At least one day with zero usage (vacation / power outage day: 0.0 kWh, 0.0 ac_hours, 0 occupants)
-- Months that cross multiple tariff slabs (e.g., > 200 kWh and > 400 kWh monthly usage)
-- Clear patterns: hotter days -> higher AC hours -> higher kWh, weekend occupancy increases.
-"""
+"""Generate synthetic 122-day household electricity meter dataset (data/energy_usage.csv)."""
 
 from __future__ import annotations
 

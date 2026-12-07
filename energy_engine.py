@@ -1,11 +1,4 @@
-"""Core Pandas data validation, aggregation, coded slab tariff calculator, and Groq AI helpers.
-
-Strictly enforces AI-28 Critical Rule:
-- Bill amounts and what-if monetary savings are computed ONLY in Python via SLAB_TARIFF_TABLE.
-- AI never computes money values; for what-if scenarios AI returns JSON parameters and Python recomputes the bill.
-- All counts, totals, averages, and filters are computed with pandas.
-- Prompts receive only compact pandas summaries/slices — never the raw full CSV.
-"""
+"""Data validation, Pandas usage analytics, progressive slab billing, and Groq client helpers."""
 
 from __future__ import annotations
 
