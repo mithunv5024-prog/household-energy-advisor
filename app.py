@@ -233,7 +233,7 @@ def main() -> None:
                 data=SAMPLE_CSV_PATH.read_bytes(),
                 file_name="energy_usage.csv",
                 mime="text/csv",
-                use_container_width=True,
+                width="stretch",
             )
 
         st.divider()
@@ -318,7 +318,7 @@ def main() -> None:
     with st.expander(f"📄 Data Preview — {source_label} ({len(df)} rows)", expanded=True):
         preview_df = df[REQUIRED_COLUMNS].copy()
         preview_df["date"] = preview_df["date"].dt.strftime("%Y-%m-%d")
-        st.dataframe(preview_df, use_container_width=True, height=230)
+        st.dataframe(preview_df, width="stretch", height=230)
 
     # Top KPI Metrics Row
     k1, k2, k3, k4, k5 = st.columns(5)
@@ -351,7 +351,7 @@ def main() -> None:
             unsafe_allow_html=True,
         )
         st.caption("**Slab-Wise Energy Charge Breakdown (All Months Combined)**")
-        st.dataframe(bill_summary["combined_slab_df"], use_container_width=True, hide_index=True)
+        st.dataframe(bill_summary["combined_slab_df"], width="stretch", hide_index=True)
 
     with right_col:
         st.subheader("📈 Daily Usage Trend (Peak Days Highlighted)")
@@ -379,7 +379,7 @@ def main() -> None:
                 "total_bill": "Estimated Bill (Rs.)",
             }
         )
-        st.dataframe(monthly_display, use_container_width=True, hide_index=True)
+        st.dataframe(monthly_display, width="stretch", hide_index=True)
 
     with tab_weekly:
         weekly_display = analytics["weekly_df"].rename(
@@ -392,7 +392,7 @@ def main() -> None:
                 "avg_temp_c": "Avg Temp (°C)",
             }
         )
-        st.dataframe(weekly_display, use_container_width=True, hide_index=True)
+        st.dataframe(weekly_display, width="stretch", hide_index=True)
 
     with tab_peak:
         p_col1, p_col2 = st.columns([1.4, 1])
@@ -403,7 +403,7 @@ def main() -> None:
             ].copy()
             if not peak_disp.empty:
                 peak_disp["date"] = peak_disp["date"].dt.strftime("%Y-%m-%d")
-            st.dataframe(peak_disp, use_container_width=True, hide_index=True)
+            st.dataframe(peak_disp, width="stretch", hide_index=True)
         with p_col2:
             st.markdown("**Zero-Usage Days (`kwh_used == 0`)**")
             if analytics["zero_days_df"].empty:
@@ -411,14 +411,14 @@ def main() -> None:
             else:
                 z_disp = analytics["zero_days_df"][["date", "day_name", "kwh_used", "ac_hours", "occupants"]].copy()
                 z_disp["date"] = z_disp["date"].dt.strftime("%Y-%m-%d")
-                st.dataframe(z_disp, use_container_width=True, hide_index=True)
+                st.dataframe(z_disp, width="stretch", hide_index=True)
 
     with tab_daily:
         daily_disp = analytics["daily_df"][
             ["date", "day_name", "house_id", "kwh_used", "ac_hours", "occupants", "avg_temp_c", "is_peak"]
         ].copy()
         daily_disp["date"] = daily_disp["date"].dt.strftime("%Y-%m-%d")
-        st.dataframe(daily_disp, use_container_width=True, hide_index=True, height=280)
+        st.dataframe(daily_disp, width="stretch", hide_index=True, height=280)
 
     st.divider()
 
@@ -509,14 +509,14 @@ def main() -> None:
             "🤖 Run AI JSON What-If Simulation (Groq + Python Slab Calculator)",
             type="primary",
             disabled=(api_key is None),
-            use_container_width=True,
+            width="stretch",
         )
 
     with sim_col2:
         with st.expander("⚙️ Optional: Test Manual JSON Parameters Offline (No API needed)"):
             manual_ac_cut = st.slider("Reduce AC hours/day", 0.0, 6.0, 2.0, 0.5)
             manual_hot_only = st.checkbox("Apply only on hot days (≥ 33°C)", value=True)
-            if st.button("Run Manual Parameter Simulation in Python", use_container_width=True):
+            if st.button("Run Manual Parameter Simulation in Python", width="stretch"):
                 manual_params = {
                     "is_valid": True,
                     "scenario_name": f"Manual: Cut AC by {manual_ac_cut} hrs/day"
@@ -624,7 +624,7 @@ def main() -> None:
                     "bill_saved_rs": "Bill Saved (Rs.)",
                 }
             )
-            st.dataframe(comp_disp, use_container_width=True, hide_index=True)
+            st.dataframe(comp_disp, width="stretch", hide_index=True)
 
         with comp_col2:
             st.markdown("**JSON Parameters Returned by AI (No Money Values)**")
