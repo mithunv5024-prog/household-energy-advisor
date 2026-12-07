@@ -49,7 +49,7 @@ Households receive monthly electricity bills as a single lump-sum figure without
 ## 3. AI Workflow, Model & Prompts
 
 ### Model Used
-- **Groq API Model:** `llama-3.3-70b-versatile` (configurable via `GROQ_MODEL` in `.env` or `st.secrets`).
+- **Groq API Model:** `qwen/qwen3.8-27b` (configurable via `GROQ_MODEL` in `.env` or `st.secrets`).
 - **API Key Handling:** Loaded strictly from `st.secrets["GROQ_API_KEY"]` or `.env` (`os.getenv("GROQ_API_KEY")`). Zero hardcoded or committed keys.
 
 ### End-to-End Architecture & Prompt Workflow
@@ -128,6 +128,6 @@ streamlit run app.py
 3. Open **Advanced settings -> Secrets** and paste:
    ```toml
    GROQ_API_KEY = "gsk_your_actual_groq_api_key"
-   GROQ_MODEL = "llama-3.3-70b-versatile"
+   GROQ_MODEL = "qwen/qwen3.8-27b"
    ```
 4. Click **Deploy!** The app runs end-to-end immediately on the built-in 122-row `data/energy_usage.csv` or any uploaded CSV.

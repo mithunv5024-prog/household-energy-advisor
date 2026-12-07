@@ -36,7 +36,7 @@ We upgraded `pattern_and_tips_prompt.txt` to enforce a **strict JSON output sche
 
 ### Re-Test & Honest Assessment — Did It Help?
 - **What improved (Helped significantly):**
-  - Requiring `"linked_pattern"` per tip forced the model (`llama-3.3-70b-versatile`) to anchor all 5 tips directly to the household's numbers (e.g., `7.9 hrs/day` average AC on `>= 33°C` days vs `1.7 hrs/day` on mild days, and `14.19 kWh` weekend vs `11.65 kWh` weekday consumption).
+  - Requiring `"linked_pattern"` per tip forced the model (`qwen/qwen3.8-27b`) to anchor all 5 tips directly to the household's numbers (e.g., `7.9 hrs/day` average AC on `>= 33°C` days vs `1.7 hrs/day` on mild days, and `14.19 kWh` weekend vs `11.65 kWh` weekday consumption).
   - JSON schema enforcement + `validate_pattern_and_tips_output()` eliminated tip-count drift (5/5 tips consistently) and stopped estimated rupee figures from appearing in tip prose.
 - **Honest trade-off / limitation:**
   - Strict JSON mode slightly reduced conversational warmth compared to free-form markdown prose and adds ~100–150 output tokens for JSON keys. However, for reliability, UI rendering, and 100% compliance with the no-LLM-money rule, the structured JSON prompt was a clear net improvement.

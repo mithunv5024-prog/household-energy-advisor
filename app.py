@@ -33,7 +33,7 @@ from energy_engine import (
 load_dotenv()
 
 SAMPLE_CSV_PATH = Path(__file__).resolve().parent / "data" / "energy_usage.csv"
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 
 
 def resolve_groq_credentials() -> tuple[str | None, str]:
