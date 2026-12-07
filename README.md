@@ -2,7 +2,7 @@
 
 A Streamlit web application for analyzing daily household electricity meter data, estimating monthly bills using a progressive slab tariff, and running natural-language "what-if" savings simulations.
 
-**Live Application:** [Streamlit Community Cloud Deployment](https://share.streamlit.io) *(update with exact `.streamlit.app` URL once build finishes)*
+**Live Application:** https://household-energy-advisor-nv9k8sxsnjpwqvbgn8wvcg.streamlit.app/
 
 ---
 
